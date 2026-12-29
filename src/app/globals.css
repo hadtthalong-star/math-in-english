@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@theme inline {
+  --font-sans: var(--font-vn), system-ui, sans-serif;
+  --color-navy: #0c2352;
+  --color-navy-deep: #071738;
+  --color-navy-soft: #4a5b80;
+  --color-line: #d5dcea;
+  --color-mist: #f3f6fb;
+  --color-gold: #f6b91b;
+  --color-gold-soft: #fff1c7;
+  --color-right: #17704a;
+  --color-wrong: #b3261e;
+}
+
+@layer base {
+  body { @apply bg-mist text-navy; }
+  :focus-visible { outline: 3px solid var(--color-gold); outline-offset: 2px; }
+  button:not(:disabled), summary { cursor: pointer; }
+  fieldset { min-width: 0; }
+  h1, h2, h3 { text-wrap: balance; }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { transition: none !important; animation: none !important; }
+  }
+}
+
+@layer components {
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-navy px-5 py-2 text-center font-semibold text-white transition-colors hover:bg-navy-deep disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-gold { @apply bg-gold text-navy-deep hover:bg-[#ffcb45]; }
+  .btn-line { @apply border border-line bg-white text-navy hover:border-navy hover:bg-white; }
+  .btn-danger { @apply border border-line bg-white text-wrong hover:border-wrong hover:bg-white; }
+  .btn-sm { @apply min-h-9 px-3 py-1 text-sm; }
+  .card { @apply rounded-xl border border-line bg-white p-5 sm:p-6; }
+  .field { @apply block w-full rounded-lg border border-[#8794b3] bg-white px-3 py-2.5 text-base text-navy placeholder:text-[#6d7a99]; }
+  .label { @apply mb-1.5 block text-sm font-semibold; }
+  .link { @apply font-semibold underline decoration-gold decoration-2 underline-offset-4 hover:decoration-navy; }
+  .table-wrap { @apply relative overflow-x-auto rounded-xl border border-line bg-white; }
+  .table { @apply w-full text-left text-sm; }
+  .table th { @apply border-b border-line px-4 py-3 font-semibold whitespace-nowrap text-navy-soft; }
+  .table td { @apply border-b border-line px-4 py-3 align-middle; }
+  .table tr:last-child td { @apply border-b-0; }
+}
+
+@page { size: A4; margin: 15mm; }
+@media print { body { background: white; } }
+
+/* Wide formulas scroll inside their own box on small screens. */
+.katex-display { overflow-x: auto; overflow-y: hidden; padding-block: 0.25rem; margin-block: 0.75rem; }
+
+/* Vietnamese translations inside a lesson, switched by the student. */
+[data-vi="off"] .tr { display: none; }
