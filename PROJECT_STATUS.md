@@ -2,6 +2,14 @@
 
 Cập nhật: 29/12/2026 (đợt 10: đối chiếu 4 tệp PDF, đính chính, đáp án nháp, duyệt cả chương)
 
+## Triển khai (29/12/2026)
+
+- [x] Kho mã: `hadtthalong-star/math-in-english` (công khai, theo quyết định của chủ dự án), nhánh `main`.
+- [x] Supabase thật: dự án `math-in-english`, mã `fkhcpdcilstostnwmzog`, Singapore, gói miễn phí. Đã chạy 10 migration và `seed.sql`; bảng, hàm, RLS, quyền và chỉ mục khớp bản cục bộ. Chưa có tài khoản nào. Migration đã chạy: không sửa, chỉ thêm tệp mới.
+- [ ] Vercel: chờ nối GitHub vào tài khoản Vercel, rồi tạo dự án (vùng `sin1`) và điền biến môi trường.
+- [ ] Supabase Auth: Site URL, Redirect URLs, xác nhận email, mật khẩu tối thiểu 8 ký tự, SMTP.
+- [ ] Quản trị viên đầu tiên; nhập 4 tài liệu; kiểm tra theo README mục 6.
+
 ## Đã xong
 
 | Module | Nội dung |
